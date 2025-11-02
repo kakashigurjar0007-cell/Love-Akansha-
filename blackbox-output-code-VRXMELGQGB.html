@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Girlfriend, Akansha?</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif; /* Cuter font */
+            background: linear-gradient(to bottom, #ffe6f2, #ffb3d9); /* Soft pink gradient */
+            text-align: center;
+            padding: 50px;
+            overflow: hidden; /* Prevents scrollbars from button movement */
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+            animation: fadeIn 2s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1 {
+            color: #ff69b4; /* Hot pink */
+            font-size: 2.5em;
+        }
+        p {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #d63384;
+        }
+        button {
+            background: linear-gradient(45deg, #ff69b4, #ffb3d9);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 18px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 10px;
+            transition: transform 0.2s;
+            position: relative; /* For movement */
+        }
+        button:hover {
+            transform: scale(1.1);
+        }
+        #noBtn {
+            transition: all 0.5s ease; /* Smooth movement */
+        }
+        #response {
+            margin-top: 20px;
+            font-style: italic;
+            color: #ff1493;
+            font-size: 16px;
+        }
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .heart {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 20px;
+            animation: float 3s linear infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div> <!-- Floating hearts for cuteness -->
+    <div class="container">
+        <h1 id="question">Dear Akansha, 💖</h1>
+        <p id="message">From the moment I met you, I've been captivated by your smile, your laugh, and the way you light up every room. You've made my days brighter and my heart fuller. You're my everything! 🌟</p>
+        <p id="proposal">I can't imagine my life without you. Will you make me the happiest guy by being my girlfriend? Pretty please with a cherry on top? 🍒😍</p>
+        <p>With all my love,<br>Krishna 💕</p>
+        <button id="yesBtn" onclick="handleYes()">Yes! 😘</button>
+        <button id="noBtn" onclick="handleNo()">Maybe Later... 🙈</button>
+        <div id="response"></div>
+    </div>
+
+    <script>
+        let noCount = 0;
+        let moveCount = 0;
+        const maxMoves = 5; // Button disappears after 5 moves
+        const messages = [
+            "Aww, are you sure, Akansha? Think about all the cute dates we'll have! 🥰",
+            "Okay, but what if I promise endless hugs and your favorite ice cream? Pretty please? 🍦💕",
+            "Hmm, you're just playing hard to get! One more chance? I promise to be the sweetest boyfriend ever! 😊",
+            "Alright, you're tough, but I won't give up! Let's try again? You're worth every 'no'! 🥺",
+            "Fine, you win... just kidding! One last try: Will you be mine? I love you too much to stop! 😉💖"
+        ];
+
+        // Floating hearts animation
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 3 + 's';
+            document.getElementById('hearts').appendChild(heart);
+            setTimeout(() => heart.remove(), 3000);
+        }
+        setInterval(createHeart, 500); // Hearts appear every 0.5s
+
+        function handleYes() {
+            document.getElementById('response').innerHTML = "Yay! I knew you'd say yes, Akansha! Let's make some magic together! 🎉💑";
+            // Optional: Add confetti or redirect
+        }
+
+        function handleNo() {
+            if (moveCount < maxMoves) {
+                // Move the button to a random position
+                const button = document.getElementById('noBtn');
+                const x = Math.random() * (window.innerWidth - 100);
+                const y = Math.random() * (window.innerHeight - 50);
+                button.style.position = 'absolute';
+                button.style.left = x + 'px';
+                button.style.top = y + 'px';
+                moveCount++;
+
+                // Show cute message
+                if (noCount < messages.length) {
+                    document.getElementById('response').innerHTML = messages[noCount];
+                    noCount++;
+                }
+            } else {
+                // Hide the button after max moves
+                document.getElementById('noBtn').style.display = 'none';
+                document.getElementById('response').innerHTML = "Oops, the 'Maybe Later' button ran away! Guess you're stuck saying yes now? 😘💕";
+            }
+        }
+    </script>
+</body>
+</html>
